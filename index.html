@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addition To Subtraction Of Jowas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f1f8ff;
+            cursor: pointer;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .formula {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .explanation {
+            color: #34495e;
+            line-height: 1.5;
+        }
+
+        .shape-name {
+            font-style: italic;
+            color: #8e44ad;
+        }
+
+        /* Image Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 800px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .dynamic-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: filter 2s ease-in-out;
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .play-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .play-button:hover {
+            background: #2980b9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Addition To Subtraction Of Jowas</h1>
+        
+        <div class="table-container">
+            <table id="jowasTable">
+                <thead>
+                    <tr>
+                        <th>Number</th>
+                        <th>Formula</th>
+                        <th>Explanation</th>
+                        <th>Shape Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Modal for Images -->
+        <div id="imageModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="image-container">
+                    <img id="dynamicImage" class="dynamic-image" src="" alt="">
+                </div>
+                <div class="audio-controls">
+                    <button class="play-button" onclick="toggleAudio()">Play Voice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for the table
+        const jowasData = [
+            { number: 1, formula: "1 - 1 = 0", explanation: "Single Katangahana 1 is to 1 ex sa monogamy.", shapeName: "Monogamy" },
+            { number: 2, formula: "1 - 2 = 1", explanation: "Single ka nanaman Ginawang tanga kakamove on lang sa break up ng monogamy pero may third party na dapat ang 2 exes ko sa bigamy.", shapeName: "Bigamy" },
+            { number: 3, formula: "1 - 3 = 2", explanation: "yung mga loyal na third party kahit may 1 naiwan atlis may 2 nagstay yun ang bigamy.", shapeName: "Triangle" },
+            { number: 4, formula: "1 - 4 = 3", explanation: "isang ex lang maiwan pumasok ka na sa isang love triangle na 3 commitment sa sila lang na may gusto sayo walang iba.", shapeName: "Quadrilateral" },
+            { number: 5, formula: "1 - 5 = 4", explanation: "edi quadrilateral o square 4 nagkakagusto sayo pero loyal isa lang yung ex.", shapeName: "Pentagon" },
+            { number: 6, formula: "1 - 6 = 5", explanation: "pentagon loyal sa lima pero isa lang ex.", shapeName: "Hexagon" },
+            { number: 7, formula: "1 - 7 = 6", explanation: "hexagon pero isa may third party doble trust sa party.", shapeName: "Heptagon" },
+            { number: 8, formula: "1 - 8 = 7", explanation: "heptagon lahat imbitado sa party kapag isa naiwan sya tanga hindi sila.", shapeName: "Octagon" },
+            { number: 9, formula: "1 - 9 = 8", explanation: "octagon 4 x 2 the more the merrier isa naiwan bahala si ex kasal sa kabit nyang mangkukulam sa ere.", shapeName: "Nonagon" },
+            { number: 10, formula: "1 - 10 = 9", explanation: "nonagon ang lakas ng tama parang 9 years nakamove on sa 1 year ex hindi mo kailangan ng kasal lahat nag-stay para walang lokohan kapag isa naiwan lahat may iba pang cards, slots sa casino lottery.", shapeName: "Decagon" },
+            { number: 11, formula: "1 - 11 = 10", explanation: "Decagon o ngayon sa bagong taon bagong ex ilan na jowa mo in 10 years edi 3,650 na jowa mo nyan kasi nga 10 jowa sa 10 taon 10 libong commitments e. tapos sa", shapeName: "Undecagon" },
+            { number: 12, formula: "1 - 12 = 11", explanation: "Undecagon masanay ka na mangalahati at mangalunya diba gusto mo maraming jowa magiging kaibigan mo kasi para kapag walang boyfriend mas safe green flag hindi pinagkalat pero kapag si ex naging sila ni third party sasabihin ni third party ex mo ba ito bakit diba ikaw nakipagbreak kayo nanaman ang tanga mo diba kaya move on utak edi marami masaya", shapeName: "Dodecagon" },
+            { number: 13, formula: "1 - 13 = 12", explanation: "Dodecagon ang pinakahuling polygon ng circle to 1 is to 1 kung hindi para sayo yun marami kang magugustuhan pero ang puso ng mga babae sila magdedesisyon kung open sila sa maraming karelasyon o polygamy much better pero kung 1 is to 1 nasira ang trust mahirap ibalik sa ere may third party na dapat kaagad yan sa una pa lang.", shapeName: "Tridecagon" }
+        ];
+
+        // Generate table rows
+        function generateTable() {
+            const tbody = document.querySelector('#jowasTable tbody');
+            jowasData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.number}</td>
+                    <td><span class="formula">${item.formula}</span></td>
+                    <td><span class="explanation">${item.explanation}</span></td>
+                    <td><span class="shape-name">${item.shapeName}</span></td>
+                `;
+                
+                // Add click event listener
+                row.addEventListener('click', () => showImageModal(item));
+                tbody.appendChild(row);
+            });
+        }
+
+        // Show modal with image
+        function showImageModal(data) {
+            const modal = document.getElementById('imageModal');
+            const image = document.getElementById('dynamicImage');
+            
+            // Set image source based on data
+            image.src = `https://picsum.photos/seed/${data.shapeName.toLowerCase()}${data.number}/600/400.jpg`;
+            
+            modal.style.display = 'block';
+            
+            // Apply visual effects after image loads
+            setTimeout(() => {
+                applyVisualEffects(image);
+            }, 500);
+        }
+
+        // Apply visual effects to image
+        function applyVisualEffects(img) {
+            // Change hue saturation every 2 seconds
+            setInterval(() => {
+                const randomHue = Math.floor(Math.random() * 360);
+                img.style.filter = `hue-rotate(${randomHue}deg) saturate(1.5) brightness(1.1)`;
+            }, 2000);
+            
+            // Color transition effect
+            setInterval(() => {
+                const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FECA57'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                img.style.boxShadow = `0 0 20px ${randomColor}`;
+            }, 3000);
+        }
+
+        // Toggle audio playback
+        function toggleAudio() {
+            // In a real implementation, you would use Web Speech API or pre-recorded audio
+            console.log("Playing voice explanation...");
+            // Here you would implement actual audio playback
+        }
+
+        // Close modal
+        document.querySelector('.close').addEventListener('click', () => {
+            document.getElementById('imageModal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Initialize table on page load
+        document.addEventListener('DOMContentLoaded', generateTable);
+
+        // Extend table to 100 entries
+        function extendTableTo100() {
+            const tbody = document.querySelector('#jowasTable tbody');
+            
+            for (let i = 14; i <= 100; i++) {
+                const row = document.createElement('tr');
+                const formula = `1 - ${i} = ${i-1}`;
+                const shapeName = getPolygonName(i-1);
+                
+                row.innerHTML = `
+                    <td>${i}</td>
+                    <td><span class="formula">${formula}</span></td>
+                    <td><span class="explanation">Relationship pattern ${i}: Continuing the sequence of polygon relationships.</span></td>
+                    <td><span class="shape-name">${shapeName}</span></td>
+                `;
+                
+                row.addEventListener('click', () => showImageModal({number: i, formula, shapeName}));
+                tbody.appendChild(row);
+            }
+        }
+
+        // Get polygon name for given sides
+        function getPolygonName(sides) {
+            const names = [
+                '', 'henagon', 'digon', 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'heptagon',
+                'octagon', 'nonagon', 'decagon', 'undecagon', 'dodecagon'
+            ];
+            
+            if (sides <= 12) return names[sides];
+            
+            const prefixes = ['tre', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'ennea'];
+            const suffix = sides >= 20 ? 'icosagon' : 'gon';
+            
+            if (sides < 20) {
+                return `${prefixes[sides-13]}${suffix}`;
+            } else {
+                const tens = Math.floor((sides-1)/10);
+                const ones = (sides-1)%10;
+                return `${prefixes[tens-1]}${ones > 0 ? '-' + prefixes[ones-1] : ''}${suffix}`;
+            }
+        }
+
+        // Uncomment to extend table to 100 entries
+        // extendTableTo100();
+    </script>
+</body>
+</html>
